@@ -1,0 +1,45 @@
+# Build & artifact
+bin/
+dist/
+target/
+**/target/
+desktop/release/
+desktop/src-tauri/gen/
+node_modules/
+*.exe
+*.dll
+*.so
+*.dylib
+*.syso
+*.rar
+*.zip
+*.7z
+*.log
+*.pid
+*.tmp
+*.bak
+
+# Secrets, runtime config and local state — NEVER commit
+config.json
+catalog.live.json
+activity.json
+session.json
+settings.json
+auth.txt
+*.ovpn
+*.pem
+*.key
+.env
+.env.*
+run/
+
+# OS / editor / local junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+Lịch sử trò chuyện agent
+test-*.bat
+test-*.ps1
+test-*.cmd

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZimiProxy Manager</title>
+<style>
+  :root {
+    --bg: #0b0e11;
+    --panel: #14191f;
+    --panel2: #1a2028;
+    --border: #2a333e;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --green: #2ecc71;
+    --green-bg: rgba(46, 204, 113, .12);
+    --red: #ff6b6b;
+    --red-bg: rgba(255, 107, 107, .12);
+    --accent: #4f8cff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -10%, #16202b 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: #cfe3ff; word-break: break-all; }
+
+  /* Login */
+  .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .login-card { width: 100%; max-width: 380px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .login-card h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; }
+  .login-card p { margin: 0 0 18px; }
+  .login-card input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px; outline: none; }
+  .login-card input:focus { border-color: var(--accent); }
+  .login-card button { width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .login-card button:disabled { opacity: .6; cursor: wait; }
+  .err { min-height: 18px; color: var(--red); font-size: 13px; margin-top: 10px; }
+
+  /* App */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 60px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  header.top h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+  header.top .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .any-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+  .any-card .title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .any-cred { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 12px; color: var(--muted); }
+  .pill code { color: var(--text); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .slot-card { display: flex; flex-direction: column; gap: 8px; }
+  .slot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .slot-name { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .status.ok { color: #63e6a3; background: var(--green-bg); }
+  .status.down { color: #ff9a9a; background: var(--red-bg); }
+  .kv { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); min-width: 0; }
+  .kv > span:first-child { width: 44px; flex: 0 0 auto; }
+  .kv code { flex: 1 1 auto; min-width: 0; color: var(--text); }
+  .mini { border: 1px solid var(--border); background: var(--panel2); color: var(--text); border-radius: 7px; padding: 4px 8px; font-size: 11px; cursor: pointer; white-space: nowrap; }
+  .mini:hover { border-color: #46576a; }
+  .btn-row { display: flex; gap: 8px; margin-top: 2px; }
+  .btn-row .mini { flex: 1; padding: 6px 8px; font-size: 12px; }
+  .change-row { display: flex; gap: 8px; margin-top: 4px; }
+  .change-row select { flex: 1 1 auto; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; font-size: 12px; outline: none; }
+  .change-row select:focus { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .btn.primary:disabled { opacity: .55; cursor: wait; }
+  .help { margin-top: 18px; line-height: 1.65; font-size: 13px; color: var(--muted); }
+  .help b { color: var(--text); }
+  .help ol { margin: 8px 0 0; padding-left: 20px; }
+  .toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -20px); background: #1f2a36; color: #fff; border: 1px solid #33465a; padding: 10px 14px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 99; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.error { background: #3a1f23; border-color: #7a3540; }
+</style>
+</head>
+<body>
+
+<div id="login" class="login-wrap hidden">
+  <form id="login-form" class="login-card" autocomplete="on">
+    <h1>ZimiProxy</h1>
+    <p class="muted">Nhập mật khẩu quản trị để vào bảng điều khiển proxy.</p>
+    <input id="admin-pass" type="password" placeholder="Mật khẩu quản trị" autocomplete="current-password" required>
+    <button type="submit" id="login-btn">Đăng nhập</button>
+    <div id="login-err" class="err"></div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>ZimiProxy Manager</h1>
+        <div class="sub">Quản lý 10 proxy · đổi IP theo quốc gia · không cần gõ lệnh</div>
+      </div>
+      <button id="logout-btn" class="mini">Đăng xuất</button>
+    </header>
+
+    <section class="card any-card">
+      <div>
+        <div class="title">Proxy công cộng</div>
+        <div class="muted small">Dùng HTTP proxy hoặc SOCKS5 trên cùng địa chỉ:</div>
+        <div class="any-cred">
+          <span class="pill">Host: <code id="proxy-host">…</code></span>
+          <span class="pill">Port: <code>26742</code></span>
+        </div>
+      </div>
+      <div>
+        <div class="muted small">Tài khoản <code>proxy</code> — tự chọn 1 slot đang sống:</div>
+        <div class="any-cred">
+          <span class="pill">User: <code id="any-user">…</code></span>
+          <span class="pill">Pass: <code id="any-pass">…</code></span>
+          <button id="copy-any-http" class="mini">Copy HTTP</button>
+          <button id="copy-any-socks" class="mini">Copy SOCKS5</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="slots" class="grid"></section>
+
+    <section class="card help">
+      <b>Hướng dẫn nhanh</b>
+      <ol>
+        <li><b>Dùng một proxy:</b> bấm <b>Copy HTTP</b> hoặc <b>Copy SOCKS5</b> ở slot bạn muốn, rồi dán vào phần mềm/extension proxy. Hoặc tự điền Host + Port + User + Pass.</li>
+        <li><b>Đổi IP sang nước khác:</b> ở slot muốn đổi, mở ô chọn nước bên dưới, chọn nước/endpoint rồi bấm <b>Đổi nước</b>. Đợi vài giây đến khi đèn xanh “Đã kết nối”. Không cần đổi user/pass.</li>
+        <li><b>Nếu đèn đỏ lâu:</b> chọn endpoint khác trong cùng nước hoặc bấm Đổi nước lại để kết nối lại. Một số server FastestVPN có thể lúc sống lúc không — bình thường.</li>
+        <li>Muốn dùng chung một tài khoản không cần chọn nước: dùng tài khoản <code>proxy</code> ở trên (mỗi kết nối random một slot đang sống).</li>
+      </ol>
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var COUNTRY_VI = {
+    "United States": "Mỹ", "United Kingdom": "Anh", "Germany": "Đức", "France": "Pháp",
+    "Japan": "Nhật Bản", "Sweden": "Thụy Điển", "Switzerland": "Thụy Sĩ",
+    "Netherlands": "Hà Lan", "Brazil": "Brazil", "Canada": "Canada", "Australia": "Úc",
+    "Austria": "Áo", "Belgium": "Bỉ", "Bulgaria": "Bulgaria", "Colombia": "Colombia",
+    "Czech Republic": "Séc", "Denmark": "Đan Mạch", "Finland": "Phần Lan",
+    "Hong Kong": "Hồng Kông", "Italy": "Ý", "Malaysia": "Malaysia", "Mexico": "Mexico",
+    "Norway": "Na Uy", "Poland": "Ba Lan", "Portugal": "Bồ Đào Nha", "Romania": "Romania",
+    "Russia": "Nga", "Serbia": "Serbia", "South Korea": "Hàn Quốc", "Spain": "Tây Ban Nha",
+    "Turkey": "Thổ Nhĩ Kỳ"
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var state = null;
+  var lastSlotKey = "";
+  var toastTimer = null;
+  var refreshing = false;
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function viCountry(name) { return COUNTRY_VI[name] || name || ""; }
+
+  function toast(msg, isError) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.className = "toast show" + (isError ? " error" : "");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.className = "toast"; }, 3200);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, msg) {
+    var done = function () { toast(msg || "Đã copy"); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        if (fallbackCopy(text)) done(); else toast("Không copy được, hãy chọn và copy thủ công", true);
+      });
+    } else if (fallbackCopy(text)) {
+      done();
+    } else {
+      toast("Không copy được, hãy chọn và copy thủ công: " + text, true);
+    }
+  }
+
+  function showLogin() {
+    $("app").classList.add("hidden");
+    $("login").classList.remove("hidden");
+    setTimeout(function () { var el = $("admin-pass"); if (el) el.focus(); }, 50);
+  }
+  function showApp() {
+    $("login").classList.add("hidden");
+    $("app").classList.remove("hidden");
+  }
+
+  function slotCard(s) {
+    var country = viCountry(s.country);
+    var meta = country + (s.city ? " · " + s.city : "");
+    var host = location.host;
+    var eu = encodeURIComponent(s.user);
+    var ep = encodeURIComponent(s.pass);
+    var httpUrl = "http://" + eu + ":" + ep + "@" + host;
+    var socksUrl = "socks5h://" + eu + ":" + ep + "@" + host;
+    var opts = "";
+    var found = false;
+    (state.countries || []).forEach(function (c) {
+      var vi = viCountry(c.country);
+      opts += '<optgroup label="' + esc(vi) + ' (' + esc(c.country) + ')">';
+      (c.hosts || []).forEach(function (h) {
+        var selected = h.host === s.server;
+        if (selected) found = true;
+        var label = vi + (h.city ? " — " + h.city : "") + " (" + h.host + ")";
+        opts += '<option value="' + esc(h.host) + '"' + (selected ? " selected" : "") + '>' + esc(label) + '</option>';
+      });
+      opts += '</optgroup>';
+    });
+    if (!found) {
+      opts = '<option value="' + esc(s.server) + '" selected>' + esc(s.server) + '</option>' + opts;
+    }
+    return '<article class="card slot-card">' +
+      '<div class="slot-head"><div><div class="slot-name">' + esc(s.name) + '</div>' +
+      '<div class="muted small">' + esc(meta) + '</div></div>' +
+      '<span class="status ' + (s.connected ? "ok" : "down") + '" data-status="' + esc(s.name) + '"><i></i>' +
+      (s.connected ? "Đã kết nối" : "Đang kết nối lại…") + '</span></div>' +
+      '<div class="kv"><span>Server</span><code>' + esc(s.server) + '</code></div>' +
+      '<div class="kv"><span>User</span><code>' + esc(s.user) + '</code><button class="mini" data-copy="' + esc(s.user) + '" data-toast="Đã copy user">Copy</button></div>' +
+      '<div class="kv"><span>Pass</span><code>' + esc(s.pass) + '</code><button class="mini" data-copy="' + esc(s.pass) + '" data-toast="Đã copy password">Copy</button></div>' +
+      '<div class="btn-row"><button class="mini" data-copy="' + esc(httpUrl) + '" data-toast="Đã copy HTTP proxy">Copy HTTP</button>' +
+      '<button class="mini" data-copy="' + esc(socksUrl) + '" data-toast="Đã copy SOCKS5">Copy SOCKS5</button></div>' +
+      '<div class="change-row"><select data-slot-select="' + esc(s.name) + '">' + opts + '</select>' +
+      '<button class="btn primary" data-change-slot="' + esc(s.name) + '">Đổi nước</button></div>' +
+      '</article>';
+  }
+
+  function applyState(st) {
+    state = st;
+    var host = location.host;
+    $("proxy-host").textContent = host;
+    if (st.any && st.any.user) {
+      $("any-user").textContent = st.any.user;
+      $("any-pass").textContent = st.any.pass;
+      $("copy-any-http").setAttribute("data-copy", "http://" + st.any.user + ":" + st.any.pass + "@" + host);
+      $("copy-any-socks").setAttribute("data-copy", "socks5h://" + st.any.user + ":" + st.any.pass + "@" + host);
+    }
+    var key = JSON.stringify((st.slots || []).map(function (s) { return [s.name, s.server, s.user, s.pass]; }));
+    if (key !== lastSlotKey) {
+      lastSlotKey = key;
+      $("slots").innerHTML = (st.slots || []).map(slotCard).join("");
+    }
+    (st.slots || []).forEach(function (s) {
+      var el = document.querySelector('[data-status="' + s.name + '"]');
+      if (el) {
+        el.className = "status " + (s.connected ? "ok" : "down");
+        el.innerHTML = "<i></i>" + (s.connected ? "Đã kết nối" : "Đang kết nối lại…");
+      }
+    });
+  }
+
+  function refresh() {
+    if (refreshing) return Promise.resolve(false);
+    refreshing = true;
+    return fetch("/api/state", { credentials: "same-origin", cache: "no-store" })
+      .then(function (res) {
+        if (res.status === 401) { showLogin(); return false; }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json().then(function (st) { showApp(); applyState(st); return true; });
+      })
+      .catch(function () { return false; })
+      .then(function (ok) { refreshing = false; return ok; });
+  }
+
+  document.addEventListener("click", function (e) {
+    var copyBtn = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (copyBtn) {
+      copyText(copyBtn.getAttribute("data-copy"), copyBtn.getAttribute("data-toast") || "Đã copy");
+      return;
+    }
+    var changeBtn = e.target.closest ? e.target.closest("[data-change-slot]") : null;
+    if (changeBtn) {
+      var name = changeBtn.getAttribute("data-change-slot");
+      var sel = document.querySelector('select[data-slot-select="' + name + '"]');
+      if (!sel) return;
+      var server = sel.value;
+      changeBtn.disabled = true;
+      changeBtn.textContent = "Đang đổi…";
+      fetch("/api/slot", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-Zimi-Admin": "1" },
+        body: JSON.stringify({ name: name, server: server })
+      })
+        .then(function (res) {
+          if (res.status === 401) { showLogin(); throw new Error("Phiên đăng nhập hết hạn"); }
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok) throw new Error(data.error || ("Lỗi " + res.status));
+            toast("Đã đổi nước cho " + name + ". Đợi đèn xanh (~10–30 giây)…");
+            return refresh();
+          });
+        })
+        .catch(function (err) { toast("Lỗi: " + err.message, true); })
+        .then(function () {
+          // If the grid was re-rendered this button is detached; harmless.
+          changeBtn.disabled = false;
+          changeBtn.textContent = "Đổi nước";
+        });
+    }
+  });
+
+  $("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pw = $("admin-pass").value;
+    $("login-err").textContent = "";
+    $("login-btn").disabled = true;
+    fetch("/api/login", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: pw })
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok) throw new Error(data.error || "Đăng nhập thất bại");
+          $("admin-pass").value = "";
+          return refresh();
+        });
+      })
+      .catch(function (err) { $("login-err").textContent = err.message; $("login-btn").disabled = false; })
+      .then(function () { $("login-btn").disabled = false; });
+  });
+
+  $("logout-btn").addEventListener("click", function () {
+    fetch("/api/logout", { method: "POST", credentials: "same-origin", headers: { "X-Zimi-Admin": "1" } })
+      .finally(function () { state = null; lastSlotKey = ""; showLogin(); });
+  });
+
+  refresh();
+  setInterval(function () {
+    if (!$("app").classList.contains("hidden")) refresh();
+  }, 3000);
+})();
+</script>
+</body>
+</html>

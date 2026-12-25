@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Cửa sổ chính của ZimiProxy Manager — khung tự vẽ, không viền Windows",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

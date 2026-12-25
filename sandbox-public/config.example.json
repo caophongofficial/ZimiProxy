@@ -1,0 +1,21 @@
+{
+  "listen": "0.0.0.0:26742",
+  "admin_host": "proxy.example.com",
+  "admin_pass": "change-me-admin-password",
+  "vpn_user": "your-fastestvpn-email@example.com",
+  "vpn_pass": "your-fastestvpn-password",
+  "any_user": "proxy",
+  "any_pass": "change-me-any-credential",
+  "slots": [
+    { "name": "usmia", "server": "us-mia.jumptoserver.com", "user": "usmia", "pass": "change-me-usmia" },
+    { "name": "usny1", "server": "us-ny1.jumptoserver.com", "user": "usny1", "pass": "change-me-usny1" },
+    { "name": "usny2", "server": "us-ny2.jumptoserver.com", "user": "usny2", "pass": "change-me-usny2" },
+    { "name": "br1", "server": "br-01.jumptoserver.com", "user": "br1", "pass": "change-me-br1" },
+    { "name": "fr1", "server": "fr.jumptoserver.com", "user": "fr1", "pass": "change-me-fr1" },
+    { "name": "uk1", "server": "uk-01.jumptoserver.com", "user": "uk1", "pass": "change-me-uk1" },
+    { "name": "jp1", "server": "jp-01.jumptoserver.com", "user": "jp1", "pass": "change-me-jp1" },
+    { "name": "de2", "server": "de-02.jumptoserver.com", "user": "de2", "pass": "change-me-de2" },
+    { "name": "uk2", "server": "uk-02.jumptoserver.com", "user": "uk2", "pass": "change-me-uk2" },
+    { "name": "se2", "server": "se-02.jumptoserver.com", "user": "se2", "pass": "change-me-se2" }
+  ]
+}

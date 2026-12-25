@@ -1,0 +1,399 @@
+{
+    "countries":  [
+                      {
+                          "country":  "Australia",
+                          "hosts":  [
+                                        {
+                                            "host":  "au-01.jumptoserver.com",
+                                            "city":  "Sydney"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Austria",
+                          "hosts":  [
+                                        {
+                                            "host":  "at-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "at.jumptoserver.com",
+                                            "city":  "Vienna"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Belgium",
+                          "hosts":  [
+                                        {
+                                            "host":  "bel-01.jumptoserver.com",
+                                            "city":  "Brussels"
+                                        },
+                                        {
+                                            "host":  "bel-02.jumptoserver.com",
+                                            "city":  "Brussels"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Brazil",
+                          "hosts":  [
+                                        {
+                                            "host":  "br-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "br.jumptoserver.com",
+                                            "city":  "Sao Paulo"
+                                        },
+                                        {
+                                            "host":  "br-03.jumptoserver.com",
+                                            "city":  "Sao Paulo"
+                                        },
+                                        {
+                                            "host":  "br-04.jumptoserver.com",
+                                            "city":  "Sao Paulo"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Bulgaria",
+                          "hosts":  [
+                                        {
+                                            "host":  "bg-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "bg.jumptoserver.com",
+                                            "city":  "Sofia"
+                                        },
+                                        {
+                                            "host":  "bg-02.jumptoserver.com",
+                                            "city":  "Sofia"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Canada",
+                          "hosts":  [
+                                        {
+                                            "host":  "ca-01.jumptoserver.com",
+                                            "city":  "Montreal"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Colombia",
+                          "hosts":  [
+                                        {
+                                            "host":  "clmb.jumptoserver.com",
+                                            "city":  "Bogota"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Czech Republic",
+                          "hosts":  [
+                                        {
+                                            "host":  "cz-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "cz.jumptoserver.com",
+                                            "city":  "Prague"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Denmark",
+                          "hosts":  [
+                                        {
+                                            "host":  "dk-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "dk.jumptoserver.com",
+                                            "city":  "Copenhagen"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Finland",
+                          "hosts":  [
+                                        {
+                                            "host":  "fi.jumptoserver.com",
+                                            "city":  "Helsinki"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "France",
+                          "hosts":  [
+                                        {
+                                            "host":  "fr.jumptoserver.com",
+                                            "city":  "Paris"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Germany",
+                          "hosts":  [
+                                        {
+                                            "host":  "de-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "de.jumptoserver.com",
+                                            "city":  "Frankfurt"
+                                        },
+                                        {
+                                            "host":  "de-02.jumptoserver.com",
+                                            "city":  "Frankfurt"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Hong Kong",
+                          "hosts":  [
+                                        {
+                                            "host":  "hk-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "hk.jumptoserver.com",
+                                            "city":  "Hong Kong"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Italy",
+                          "hosts":  [
+                                        {
+                                            "host":  "it-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "it.jumptoserver.com",
+                                            "city":  "Milan"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Japan",
+                          "hosts":  [
+                                        {
+                                            "host":  "jp-01.jumptoserver.com",
+                                            "city":  "Tokyo"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Malaysia",
+                          "hosts":  [
+                                        {
+                                            "host":  "my.jumptoserver.com",
+                                            "city":  "Kuala Lumpur"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Mexico",
+                          "hosts":  [
+                                        {
+                                            "host":  "mx.jumptoserver.com",
+                                            "city":  "Mexico City"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Netherlands",
+                          "hosts":  [
+                                        {
+                                            "host":  "nl-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "nl.jumptoserver.com",
+                                            "city":  "Amsterdam"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Norway",
+                          "hosts":  [
+                                        {
+                                            "host":  "nr-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "nr.jumptoserver.com",
+                                            "city":  "Oslo"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Poland",
+                          "hosts":  [
+                                        {
+                                            "host":  "pl.jumptoserver.com",
+                                            "city":  "Gdansk"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Portugal",
+                          "hosts":  [
+                                        {
+                                            "host":  "pt.jumptoserver.com",
+                                            "city":  "Lisbon"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Romania",
+                          "hosts":  [
+                                        {
+                                            "host":  "ro-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "ro.jumptoserver.com",
+                                            "city":  "Bucharest"
+                                        },
+                                        {
+                                            "host":  "ro-02.jumptoserver.com",
+                                            "city":  "Bucharest"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Russia",
+                          "hosts":  [
+                                        {
+                                            "host":  "ru-vr.jumptoserver.com",
+                                            "city":  "Moscow"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Serbia",
+                          "hosts":  [
+                                        {
+                                            "host":  "rs-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "rs.jumptoserver.com",
+                                            "city":  "Belgrade"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "South Korea",
+                          "hosts":  [
+                                        {
+                                            "host":  "kr.jumptoserver.com",
+                                            "city":  "Seoul"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Spain",
+                          "hosts":  [
+                                        {
+                                            "host":  "es-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "es.jumptoserver.com",
+                                            "city":  "Madrid"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Sweden",
+                          "hosts":  [
+                                        {
+                                            "host":  "se-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "se.jumptoserver.com",
+                                            "city":  "Stockholm"
+                                        },
+                                        {
+                                            "host":  "se-02.jumptoserver.com",
+                                            "city":  "Stockholm"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Switzerland",
+                          "hosts":  [
+                                        {
+                                            "host":  "ch-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "ch.jumptoserver.com",
+                                            "city":  "Zurich"
+                                        },
+                                        {
+                                            "host":  "ch-02.jumptoserver.com",
+                                            "city":  "Zurich"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "Turkey",
+                          "hosts":  [
+                                        {
+                                            "host":  "tr-01.jumptoserver.com",
+                                            "city":  null
+                                        },
+                                        {
+                                            "host":  "tr-ist.jumptoserver.com",
+                                            "city":  "Istanbul"
+                                        },
+                                        {
+                                            "host":  "tr.jumptoserver.com",
+                                            "city":  "Izmir"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "United Kingdom",
+                          "hosts":  [
+                                        {
+                                            "host":  "uk-01.jumptoserver.com",
+                                            "city":  "London"
+                                        },
+                                        {
+                                            "host":  "uk-02.jumptoserver.com",
+                                            "city":  "London"
+                                        }
+                                    ]
+                      },
+                      {
+                          "country":  "United States",
+                          "hosts":  [
+                                        {
+                                            "host":  "us-ash.jumptoserver.com",
+                                            "city":  "Ashburn"
+                                        },
+                                        {
+                                            "host":  "us-mia.jumptoserver.com",
+                                            "city":  "Miami"
+                                        },
+                                        {
+                                            "host":  "us-ny1.jumptoserver.com",
+                                            "city":  "New York"
+                                        },
+                                        {
+                                            "host":  "us-ny2.jumptoserver.com",
+                                            "city":  "New York"
+                                        }
+                                    ]
+                      }
+                  ]
+}

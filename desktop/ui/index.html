@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" data-accent="prism" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZimiProxy Manager</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7"/><path d="M16.4 4.6A8.7 8.7 0 0 1 19.9 8.5" stroke="var(--accent)"/><path d="M8.3 8.4h7.2L8.6 15.6h7.4" stroke-width="2.05"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></symbol>
+  <symbol id="i-star-fill" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m12 3.5 2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 19H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.3" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5Z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5.5 4 11 2-5.5H21"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v5h-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="10" height="10" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.9 5.2A9.7 9.7 0 0 1 12 5c6 0 9.5 7 9.5 7a16 16 0 0 1-3.2 4.1M6.3 7.5A15.6 15.6 0 0 0 2.5 12s3.5 7 9.5 7a9.4 9.4 0 0 0 4-.9"/><path d="M10 10a2.8 2.8 0 0 0 4 4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6.5" r="2"/><circle cx="18" cy="17.5" r="2"/><path d="M8 12h4l4.2-4M12 12l4.2 4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="3.5"/><path d="m10.5 12.5 8-8M15.5 7.5l2.5 2.5M13 10l2 2"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.5 6.8a7.5 7.5 0 1 0 11 0"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.5"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14.5 4.5v15"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M14.5 8.5 18 12l-3.5 3.5M18 12H9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4 8.5 8.5 0 1 0 20 14.2Z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c2.6.4 4.5 2.3 5 5-2 4-5.2 7.2-9.2 9.2l-4-4c2-4 5.2-7.2 8.2-10.2Z"/><circle cx="15" cy="9" r="1.6"/><path d="M6.5 15.5 4 18M9.5 18.5 7 21M8 11l-2.5.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4.5" y="7.5" width="12" height="12" rx="1.5"/><path d="M8.5 4.5h9a2 2 0 0 1 2 2v9"/></symbol>
+</svg>
+
+<!-- ================= LOGIN VIEW ================= -->
+<div id="loginView" class="login-view canvas hidden">
+  <div class="login-card glass-strong">
+    <div class="login-brand">
+      <span class="brand__tile" style="width:38px;height:38px;border-radius:11px"><svg class="icon icon--lg"><use href="#i-logo"></use></svg></span>
+      <div><div class="login-brand__name">ZimiProxy</div><div class="login-brand__sub">Control Center</div></div>
+    </div>
+    <div class="login-title">Đăng nhập quản trị</div>
+    <div class="login-sub">Kết nối tới máy chủ proxy của bạn để quản lý 10 slot, đổi vị trí và chia sẻ proxy.</div>
+    <form id="loginForm" class="login-form" autocomplete="on">
+      <label class="field">
+        <span class="field__label">Địa chỉ máy chủ</span>
+        <div class="input"><svg class="icon icon--sm"><use href="#i-server"></use></svg><input id="loginServer" type="text" value="" spellcheck="false" autocomplete="off"></div>
+      </label>
+      <label class="field">
+        <span class="field__label">Mật khẩu quản trị</span>
+        <div class="input"><svg class="icon icon--sm"><use href="#i-lock"></use></svg><input id="loginPass" type="password" value="" placeholder="Nhập mật khẩu quản trị" autocomplete="current-password"><button type="button" class="mini-btn" id="loginEye" title="Hiện mật khẩu"><svg class="icon icon--sm"><use href="#i-eye"></use></svg></button></div>
+      </label>
+      <div class="login-row">
+        <button type="button" class="login-check" id="loginRemember"><span class="checkbox" id="loginRememberBox" aria-checked="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span> Ghi nhớ đăng nhập</button>
+        <span class="muted" style="font-size:11px;display:inline-flex;align-items:center;gap:5px"><svg class="icon icon--sm" style="width:13px;height:13px"><use href="#i-lock"></use></svg> Kết nối mã hoá</span>
+      </div>
+      <div id="loginErr" class="login-err"></div>
+      <button type="submit" class="btn btn--primary login-btn" id="loginSubmit">Đăng nhập <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></button>
+    </form>
+    <div class="login-foot"><span class="seg"><span class="status-dot" style="color:var(--success)"></span> Sẵn sàng kết nối</span><span>ZimiProxy Manager 1.0</span></div>
+    <div class="login-demo">Kết nối HTTPS trực tiếp tới máy chủ ZimiProxy của bạn · phiên đăng nhập được lưu an toàn khi bật ghi nhớ</div>
+  </div>
+</div>
+
+<!-- ================= APP VIEW ================= -->
+<div id="appView" class="win canvas">
+  <aside class="sidebar glass">
+    <div class="brand drag-region" id="brand">
+      <span class="brand__tile"><svg class="icon" style="width:17px;height:17px"><use href="#i-logo"></use></svg></span>
+      <span class="brand__name">ZimiProxy<small>Control Center</small></span>
+      <button class="tb-btn" id="brandToggle" title="Thu gọn thanh bên" style="width:28px;height:28px"><svg class="icon icon--sm"><use href="#i-chevron-left"></use></svg></button>
+    </div>
+    <nav class="nav" id="nav" aria-label="Điều hướng">
+      <div class="side-section">Điều khiển</div>
+      <button class="side-item" data-nav="proxies" data-filter="all" aria-current="page"><svg class="icon icon--sm"><use href="#i-grid"></use></svg><span class="side-item__label">Tất cả proxy</span><span class="count" id="countAll">10</span></button>
+      <button class="side-item" data-nav="proxies" data-filter="pinned"><svg class="icon icon--sm"><use href="#i-star"></use></svg><span class="side-item__label">Đã ghim</span><span class="count" id="countPinned">3</span></button>
+      <button class="side-item" data-nav="proxies" data-filter="attention"><svg class="icon icon--sm"><use href="#i-alert"></use></svg><span class="side-item__label">Cần chú ý</span><span class="count" id="countAttention">0</span></button>
+      <div class="side-section">Thư viện</div>
+      <button class="side-item" data-nav="countries"><svg class="icon icon--sm"><use href="#i-globe"></use></svg><span class="side-item__label">Quốc gia</span><span class="count" id="countCountries">31</span></button>
+      <button class="side-item" data-nav="activity"><svg class="icon icon--sm"><use href="#i-activity"></use></svg><span class="side-item__label">Nhật ký</span><span class="count" id="countActivity">12</span></button>
+      <button class="side-item" id="navShared"><svg class="icon icon--sm"><use href="#i-key"></use></svg><span class="side-item__label">Tài khoản chung</span><span class="count">1</span></button>
+      <div class="side-section">Hệ thống</div>
+      <button class="side-item" data-nav="settings"><svg class="icon icon--sm"><use href="#i-settings"></use></svg><span class="side-item__label">Cài đặt</span></button>
+    </nav>
+    <div class="servercard">
+      <div class="servercard__top"><span>Máy chủ</span><span class="servercard__state"><span class="status-dot live-dot"></span>Trực tuyến</span></div>
+      <div class="servercard__val"><span id="scHost">your-server.example</span><small id="scPort">:26742</small></div>
+      <div class="servercard__row"><span id="scInfo" title="Kết nối quản trị giữa app và VPS được mã hoá HTTPS. Chứng chỉ TLS do chính máy chủ tạo (tự ký) và app đã tin cậy sẵn — không cần trình duyệt.">HTTPS · Kết nối mã hoá</span><b id="scMs">—</b></div>
+    </div>
+    <div class="side-foot">
+      <div class="user"><span class="avatar">Z</span><span class="side-foot__name">Zimi<small>Quản trị viên</small></span></div>
+      <button class="tb-btn" id="themeBtn" title="Đổi chủ đề sáng/tối" style="width:30px;height:30px"><svg class="icon icon--sm"><use href="#i-moon"></use></svg></button>
+      <button class="tb-btn" id="logoutBtn" title="Đăng xuất" style="width:30px;height:30px"><svg class="icon icon--sm"><use href="#i-logout"></use></svg></button>
+    </div>
+  </aside>
+
+  <main class="sheet">
+    <header class="toolbar drag-region" id="toolbar">
+      <button class="btn btn--primary" id="btnChangeLocation" title="Đổi vị trí cho proxy đang chọn"><svg class="icon icon--sm"><use href="#i-pin"></use></svg> Đổi vị trí</button>
+      <span class="tb-sep"></span>
+      <button class="tb-btn" id="btnReconnect" title="Kết nối lại proxy đang chọn"><svg class="icon"><use href="#i-refresh"></use></svg></button>
+      <button class="tb-btn" id="btnCopyAll" title="Copy tất cả proxy"><svg class="icon"><use href="#i-copy"></use></svg></button>
+      <button class="tb-btn" id="btnRefresh" title="Làm mới trạng thái"><svg class="icon"><use href="#i-refresh"></use></svg></button>
+      <div class="spacer"></div>
+      <label class="search" id="searchBox"><svg class="icon icon--sm"><use href="#i-search"></use></svg><input id="searchInput" placeholder="Tìm proxy, quốc gia, endpoint…" spellcheck="false"><span class="kbd">⌘K</span></label>
+      <button class="tb-btn" id="btnInspector" title="Ẩn/hiện bảng chi tiết" aria-pressed="false"><svg class="icon"><use href="#i-columns"></use></svg></button>
+      <div class="caption">
+        <button class="caption__btn" id="winMin" title="Thu nhỏ" aria-label="Thu nhỏ"><svg class="icon icon--sm"><use href="#i-min"></use></svg></button>
+        <button class="caption__btn" id="winMax" title="Phóng to" aria-label="Phóng to"><svg class="icon icon--sm"><use href="#i-max"></use></svg></button>
+        <button class="caption__btn caption__btn--close" id="winClose" title="Đóng" aria-label="Đóng"><svg class="icon icon--sm"><use href="#i-close"></use></svg></button>
+      </div>
+    </header>
+
+    <div class="page-head">
+      <div class="page-title">
+        <div class="page-title__row">
+          <h1 id="pageTitle">Proxy</h1>
+          <button class="help-btn hidden" id="pageHelp" type="button" aria-label="Thông tin danh sách endpoint" data-tip="Endpoint được máy chủ tự đồng bộ định kỳ từ nhà cung cấp. Điểm đang được proxy khác dùng sẽ bị khoá để tránh trùng; bấm Làm mới để đồng bộ ngay.">?</button>
+        </div>
+        <div class="sub" id="pageSub">10 proxy · 10 đang kết nối · 31 quốc gia khả dụng</div>
+      </div>
+      <div class="page-actions" id="proxyActions">
+        <div class="segmented" id="filterSeg" role="tablist" aria-label="Lọc proxy">
+          <button class="segmented__item" data-filter="all" aria-selected="true">Tất cả <span class="segmented__count" id="segAll">10</span></button>
+          <button class="segmented__item" data-filter="connected" aria-selected="false">Đang kết nối <span class="segmented__count" id="segConnected">10</span></button>
+          <button class="segmented__item" data-filter="attention" aria-selected="false">Cần chú ý <span class="segmented__count" id="segAttention">0</span></button>
+        </div>
+      </div>
+      <div class="page-actions hidden" id="activityActions">
+        <div class="segmented" id="activitySeg" role="tablist" aria-label="Lọc nhật ký">
+          <button class="segmented__item" data-actfilter="all" aria-selected="true">Tất cả</button>
+          <button class="segmented__item" data-actfilter="change" aria-selected="false">Thay đổi</button>
+          <button class="segmented__item" data-actfilter="connect" aria-selected="false">Kết nối</button>
+        </div>
+      </div>
+      <div class="page-actions hidden" id="countryActions">
+        <div class="catalog-meta" id="catalogUpdated">Đang tải danh sách endpoint…</div>
+        <div class="segmented country-filter" id="countryFilterSeg" role="tablist" aria-label="Lọc quốc gia">
+          <button class="segmented__item" data-country-filter="all" aria-selected="true">Tất cả</button>
+          <button class="segmented__item" data-country-filter="used" aria-selected="false">Đang dùng</button>
+          <button class="segmented__item" data-country-filter="unused" aria-selected="false">Chưa dùng</button>
+        </div>
+        <button class="btn btn--soft" id="btnRefreshCatalogTop" title="Lấy danh sách endpoint mới nhất từ nhà cung cấp"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg> <span class="btn-label">Làm mới</span></button>
+      </div>
+    </div>
+
+    <div class="workarea">
+      <!-- PROXIES -->
+      <section id="pageProxies" class="page page-proxies">
+        <div class="proxies-body">
+          <div class="tablearea">
+            <div class="list-head">
+              <span class="list-title">Danh sách proxy</span>
+              <span class="chip" id="chipTotal">10 proxy</span>
+              <span class="chip" id="chipOnline">10 trực tuyến</span>
+              <span class="spacer"></span>
+              <button class="btn btn--sm" id="btnCopyAllList" title="Copy tất cả proxy theo định dạng đang chọn trong Cài đặt"><svg class="icon icon--sm"><use href="#i-copy"></use></svg> Copy tất cả</button>
+              <button class="btn btn--sm" id="btnTestAll"><svg class="icon icon--sm"><use href="#i-check-circle"></use></svg> Kiểm tra tất cả</button>
+              <button class="btn btn--sm btn--soft" id="btnReconnectAll"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg> Kết nối lại tất cả</button>
+            </div>
+            <div id="bulkbar" class="bulkbar hidden">
+              <span>Đã chọn <b id="bulkCount">0</b> proxy</span>
+              <div class="spacer"></div>
+              <button class="btn btn--sm btn--soft" id="bulkChange"><svg class="icon icon--sm"><use href="#i-pin"></use></svg> Đổi vị trí</button>
+              <button class="btn btn--sm" id="bulkReconnect"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg> Kết nối lại</button>
+              <button class="btn btn--sm btn--ghost" id="bulkClear">Bỏ chọn</button>
+            </div>
+            <div class="thead cols">
+              <div class="chk"><button class="checkbox" id="checkAll" role="checkbox" aria-checked="false" title="Chọn tất cả"><svg class="icon"><use href="#i-check"></use></svg></button></div>
+              <div>Proxy</div>
+              <div>Quốc gia</div>
+              <div>Vị trí</div>
+              <div>Endpoint</div>
+              <div>IP đầu ra</div>
+              <div>Kiểm tra</div>
+              <div class="col-updated">Cập nhật</div>
+              <div class="col-actions"></div>
+            </div>
+            <div class="rows" id="proxyRows"></div>
+          </div>
+          <aside class="inspector" id="inspector" aria-label="Chi tiết proxy"></aside>
+        </div>
+      </section>
+
+      <!-- COUNTRIES -->
+      <section id="pageCountries" class="page page-scroll hidden">
+        <div id="countryGrid" class="country-grid"></div>
+      </section>
+
+      <!-- ACTIVITY -->
+      <section id="pageActivity" class="page page-scroll hidden">
+        <p class="section-hint">Các thay đổi và kết nối gần đây được lưu trên máy chủ. Bấm làm mới để xem hoạt động mới nhất.</p>
+        <div id="activityList" class="activity-card"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="pageSettings" class="page page-scroll hidden">
+        <div class="settings-grid">
+
+          <div class="settings-col">
+            <div class="settings-card">
+              <h3><svg class="icon"><use href="#i-server"></use></svg> Kết nối máy chủ</h3>
+              <p>Thông tin kết nối tới ZimiProxy Manager trên VPS của bạn.</p>
+              <div class="field">
+                <label class="field__label" for="setServer">Địa chỉ máy chủ</label>
+                <div class="input"><svg class="icon icon--sm"><use href="#i-server"></use></svg><input id="setServer" type="text" value="https://your-server.example:26742" spellcheck="false"></div>
+                <span class="field__hint">Hỗ trợ HTTPS với chứng chỉ tự ký. Mật khẩu không được lưu dưới dạng văn bản.</span>
+              </div>
+              <div class="setting-row" style="margin-top:6px">
+                <div class="setting-info"><b>Tự động làm mới</b><span>Đồng bộ trạng thái slot và IP đầu ra</span></div>
+                <div class="setting-control"><div class="selectlike" id="refreshSelect"><span id="refreshLabel">Mỗi 3 giây</span><svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg></div></div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Kiểm tra kết nối</b><span id="setServerInfo">Chưa kiểm tra kết nối</span></div>
+                <button class="btn btn--sm btn--soft" id="btnTestServer">Kiểm tra</button>
+              </div>
+              <details class="settings-adv">
+                <summary><span class="adv-title"><svg class="icon icon--sm"><use href="#i-lock"></use></svg> Tùy chọn nâng cao</span><svg class="icon icon--sm adv-chev"><use href="#i-chevron-down"></use></svg></summary>
+                <div class="setting-row">
+                  <div class="setting-info"><b>Tin cậy chứng chỉ tự ký</b><span>Bật cho máy chủ dùng TLS tự ký (hiện tại). Chỉ tắt khi máy chủ có chứng chỉ hợp lệ.</span></div>
+                  <button class="switch" role="switch" aria-checked="true" id="acceptSelfSwitch"></button>
+                </div>
+              </details>
+            </div>
+
+            <div class="settings-card">
+              <h3><svg class="icon"><use href="#i-copy"></use></svg> Proxy &amp; bộ nhớ tạm</h3>
+              <p>Định dạng khi bấm copy và cách hiển thị thông tin đăng nhập proxy.</p>
+              <div class="setting-row">
+                <div class="setting-info"><b>Tự copy sau khi đổi vị trí</b><span>Sao chép URL mới vào bộ nhớ tạm ngay khi đổi vị trí xong</span></div>
+                <button class="switch" role="switch" aria-checked="true" id="autoCopySwitch"></button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Giao thức tự copy</b><span>Dùng cho tự copy sau khi đổi vị trí và Copy tất cả</span></div>
+                <div class="setting-control"><div class="segmented segmented--sm" id="formatSeg"><button class="segmented__item" data-format="http" aria-selected="true">HTTP</button><button class="segmented__item" data-format="socks" aria-selected="false">SOCKS5</button></div></div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Định dạng khi copy</b><span>Áp dụng cho nút Copy, tự copy và Copy tất cả</span></div>
+                <div class="setting-control"><div class="segmented segmented--sm" id="copyFormatSeg">
+                  <button class="segmented__item" data-copy-format="url" aria-selected="true" title="http://user:pass@ip:port hoặc socks5://user:pass@ip:port">URL</button>
+                  <button class="segmented__item" data-copy-format="userat" aria-selected="false" title="user:pass@ip:port">User:Pass@IP</button>
+                  <button class="segmented__item" data-copy-format="ipfirst" aria-selected="false" title="ip:port:user:pass">IP:Port:User:Pass</button>
+                </div></div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Hiện mật khẩu proxy</b><span>Bật để hiện mật khẩu thay vì dấu chấm trong bảng chi tiết</span></div>
+                <button class="switch" role="switch" aria-checked="false" id="showPassSwitch"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-col">
+            <div class="settings-card">
+              <h3><svg class="icon"><use href="#i-sun"></use></svg> Giao diện</h3>
+              <p>Tùy chỉnh chủ đề, màu nhấn và mật độ hiển thị của ứng dụng.</p>
+              <div class="setting-row">
+                <div class="setting-info"><b>Chủ đề</b><span>Obsidian (tối) hoặc Porcelain (sáng)</span></div>
+                <div class="setting-control"><div class="segmented segmented--sm" id="themeSeg"><button class="segmented__item" data-theme-choice="dark" aria-selected="true">Tối</button><button class="segmented__item" data-theme-choice="light" aria-selected="false">Sáng</button></div></div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Màu nhấn</b><span>Áp dụng cho nút chính, trạng thái chọn và biểu tượng</span></div>
+                <div class="swatches" id="swatches">
+                  <button class="swatch" data-accent-choice="prism" style="--sw:#6461f2" title="Prism" aria-selected="true"></button>
+                  <button class="swatch" data-accent-choice="cyan" style="--sw:#25b8d9" title="Cyan" aria-selected="false"></button>
+                  <button class="swatch" data-accent-choice="emerald" style="--sw:#25b77f" title="Emerald" aria-selected="false"></button>
+                  <button class="swatch" data-accent-choice="amber" style="--sw:#d99b2b" title="Amber" aria-selected="false"></button>
+                  <button class="swatch" data-accent-choice="rose" style="--sw:#d03a64" title="Rose" aria-selected="false"></button>
+                  <button class="swatch" data-accent-choice="graphite" style="--sw:#d6d9e2" title="Graphite" aria-selected="false"></button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Mật độ</b><span>Chiều cao hàng trong danh sách proxy</span></div>
+                <div class="setting-control"><div class="segmented segmented--sm" id="densitySeg"><button class="segmented__item" data-density-choice="comfortable" aria-selected="true">Thoải mái</button><button class="segmented__item" data-density-choice="compact" aria-selected="false">Gọn</button></div></div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Hiệu ứng kính</b><span>Làm mờ nền (backdrop blur) cho thanh bên và hộp thoại</span></div>
+                <button class="switch" role="switch" aria-checked="true" id="glassSwitch"></button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Khôi phục mặc định</b><span>Đặt lại chủ đề, màu nhấn, mật độ, hiệu ứng kính và tùy chọn copy</span></div>
+                <button class="btn btn--sm btn--ghost" id="btnResetSettings"><svg class="icon icon--sm"><use href="#i-restore"></use></svg> Đặt lại</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h3><svg class="icon"><use href="#i-key"></use></svg> Tài khoản &amp; phiên</h3>
+              <p>Quản lý phiên đăng nhập quản trị trên thiết bị này.</p>
+              <div class="setting-row">
+                <div class="setting-info"><b>Quản trị viên</b><span>Zimi · phiên hiện tại trên máy này</span></div>
+                <button class="btn btn--sm" id="btnChangeAdminPass">Đổi mật khẩu</button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Ghi nhớ đăng nhập</b><span>Lưu phiên an toàn trên thiết bị này</span></div>
+                <button class="switch" role="switch" aria-checked="true" id="rememberSwitch"></button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><b>Đăng xuất</b><span>Xoá phiên đăng nhập đã lưu trên thiết bị này</span></div>
+                <button class="btn btn--sm btn--danger" id="btnLogoutSettings"><svg class="icon icon--sm"><use href="#i-logout"></use></svg> Đăng xuất</button>
+              </div>
+              <div class="settings-meta"><span><b>ZimiProxy Manager</b> 1.0.0</span><span>Windows · bản desktop</span></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <footer class="statusbar glass">
+      <span class="seg ok"><span class="status-dot live-dot"></span> <b id="sbOnline">10/10</b> proxy trực tuyến</span>
+      <span class="seg"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg> Đồng bộ <b id="sbSync">2 giây trước</b></span>
+      <span class="spacer"></span>
+      <span class="seg"><svg class="icon icon--sm"><use href="#i-server"></use></svg> <span id="sbServer">your-server.example:26742 · HTTPS</span></span>
+      <span class="seg"><span class="status-dot" style="color:var(--success)"></span> Tự động làm mới <b id="sbRefreshLabel">3 giây</b></span>
+    </footer>
+  </main>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden"><div id="modalContent"></div></div>
+<div id="toast" class="toast glass-strong"><span class="toast__ico"><svg class="icon" id="toastIcon"><use href="#i-check"></use></svg></span><span id="toastText"></span></div>
+
+<script src="catalog.js"></script>
+<script src="format.js"></script>
+<script src="bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

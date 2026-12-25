@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+  <clipPath id="tile"><rect x="8" y="8" width="496" height="496" rx="112"/></clipPath>
+  <linearGradient id="bg" x1="8" y1="8" x2="504" y2="504" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#272942"/>
+    <stop offset="1" stop-color="#373968"/>
+  </linearGradient>
+  <radialGradient id="lift" cx="120" cy="70" r="420" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".07"/>
+    <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#aeabff"/>
+    <stop offset="1" stop-color="#8885ff"/>
+  </linearGradient>
+  <linearGradient id="accV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b0adff"/>
+    <stop offset="1" stop-color="#7d7aff"/>
+  </linearGradient>
+  <filter id="ds" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0b0c1d" flood-opacity=".45"/>
+  </filter>
+</defs>
+<g clip-path="url(#tile)">
+
+  <rect x="8" y="8" width="496" height="496" fill="url(#bg)"/>
+  <rect x="8" y="8" width="496" height="496" fill="url(#lift)"/>
+  
+    <g transform="translate(256 256) scale(1.18) translate(-256 -256)">
+    <g filter="url(#ds)" fill="none" stroke-linecap="round">
+      <circle cx="256" cy="256" r="150" stroke="#eef0f6" stroke-width="24"/>
+      <path d="M331 126 A150 150 0 0 1 392 193" stroke="url(#acc)" stroke-width="24"/>
+      <path d="M196 212 H318 L208 304 H320" stroke="#eef0f6" stroke-width="46" stroke-linejoin="round"/>
+    </g>
+    <circle cx="392" cy="193" r="16" fill="#b9b6ff"/>
+    </g>
+  
+
+</g>
+</svg>

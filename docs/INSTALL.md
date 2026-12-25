@@ -200,12 +200,14 @@ Dùng mẫu `[z]imiproxy-public` để `pkill` không khớp chính lệnh ssh. 
 
 ### 4.1. Dùng bộ cài có sẵn
 
-Chạy `ZimiProxyManager-Setup-1.0.0.exe` (hoặc bản portable
-`ZimiProxyManager-Portable-1.0.0.exe`) → cài vào
-`%LOCALAPPDATA%\ZimiProxy Manager`, tạo shortcut Desktop + Start Menu.
+Tải từ trang [Releases](https://github.com/caophongofficial/ZimiProxy/releases/latest):
+`ZimiProxyManager-Setup-1.0.0.exe` (bộ cài) hoặc
+`ZimiProxyManager-Portable-1.0.0.exe` (bản chạy ngay không cần cài).
 
-> Bộ cài/build không được commit lên GitHub vì là binary; tự build theo 4.2 hoặc
-> lấy từ nơi phát hành nội bộ của bạn.
+Chạy bộ cài → cài vào `%LOCALAPPDATA%\ZimiProxy Manager`, tạo shortcut Desktop +
+Start Menu. Bản portable chỉ cần chạy file `.exe` trực tiếp.
+
+> Binary không nằm trong git (đã ignore) mà được đính kèm trong GitHub Releases.
 
 ### 4.2. Tự build từ source
 

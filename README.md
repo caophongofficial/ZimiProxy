@@ -11,6 +11,14 @@ VPS, kèm ứng dụng Windows (Tauri 2 + Rust) để điều khiển từ xa.
 - Chạy được trong sandbox Altare (proot) — **không cần TUN, không cần root, không cần
   Docker**.
 
+## Tải bản cài đặt (Windows)
+
+- Bộ cài NSIS: [ZimiProxyManager-Setup-1.0.0.exe](https://github.com/caophongofficial/ZimiProxy/releases/download/v1.0.0/ZimiProxyManager-Setup-1.0.0.exe)
+- Bản portable (không cần cài): [ZimiProxyManager-Portable-1.0.0.exe](https://github.com/caophongofficial/ZimiProxy/releases/download/v1.0.0/ZimiProxyManager-Portable-1.0.0.exe)
+- Trang phát hành đầy đủ: [Releases](https://github.com/caophongofficial/ZimiProxy/releases)
+
+Xem hướng dẫn cài đặt chi tiết tại [`docs/INSTALL.md`](docs/INSTALL.md).
+
 ## Cấu trúc repo
 
 ```
